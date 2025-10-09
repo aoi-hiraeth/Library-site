@@ -1,0 +1,31 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+
+<div class="jumbotron">
+    <h1>Библиотека БГКЛП</h1>
+    <p class="lead">Интересный факт о библиотеке БГКЛП</p>
+    <p><a href="https://www.djangoproject.com/" class="btn btn-primary btn-large">Подробнее &raquo;</a></p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <h2>1-й факт</h2>
+        <p>
+            Факт 1
+        </p>
+        <p><a class="btn btn-default" href="https://djangobook.com/django-tutorials/">Подробнее &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>2-й факт</h2>
+        <p>Факт 2</p>
+        <p><a class="btn btn-default" href="https://pypi.org/">Подробнее &raquo;</a></p>
+    </div>
+    <div class="col-md-4">
+        <h2>3-й факт</h2>
+        <p>Факт 3</p>
+        <p><a class="btn btn-default" href="http://azure.microsoft.com">Подробнее &raquo;</a></p>
+    </div>
+</div>
+
+{% endblock %}

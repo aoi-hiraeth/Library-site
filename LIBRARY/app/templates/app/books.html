@@ -1,0 +1,21 @@
+{% extends "app/layout.html" %}
+
+{% block content %}
+<h3>Найдено: {{numb}}</h3>
+{% if user.is_authenticated %}
+<div class="" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); grid-gap: 1rem;">
+    {% for bb in bbs %}
+    <div style=" background: #EDE7F6; padding: 1.5rem; border-radius: 1rem;">
+        <img src="{{MEDIA_URL}}{{ bb.cover.url }}" height="300px" />
+        <h2>{{ bb.title }}, {{bb.author}}</h2>
+        <p style="font-size:larger">{{bb.description}}</p>
+    </div>
+
+    {% endfor %}
+</div>
+
+{% else %}
+
+{% endif %}
+
+{% endblock %}

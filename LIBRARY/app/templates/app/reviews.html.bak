@@ -1,0 +1,27 @@
+{% extends "app/layout.html" %}
+{% block content %}
+
+<h3>Оценки</h3>
+{% if user.is_authenticated %}
+<div class="" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); grid-gap: 1rem;">
+    {% for bb in rev %}
+    {% if bb.grade == 'П' %}
+    <div style=" background: #faaab9; padding: 1.5rem; border-radius: 1rem;">
+        <p style="font-size:larger">{{bb.description}}</p>
+        <img src="{{MEDIA_URL}}{{ bb.book.cover.url }}" height="300px" />
+        <h2>{{ bb.book.title }}, {{bb.book.author}}</h2>
+    </div>
+    {% else %}
+    <div style=" background: #aafac1; padding: 1.5rem; border-radius: 1rem;">
+        <p style="font-size:larger">{{bb.description}}</p>
+        <img src="{{MEDIA_URL}}{{ bb.book.cover.url }}" height="300px" />
+        <h2>{{ bb.book.title }}, {{bb.book.author}}</h2>
+    </div>
+    {% endif %}
+    {% endfor %}
+</div>
+
+{% else %}
+
+{% endif %}
+{% endblock %}

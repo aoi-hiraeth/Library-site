@@ -1,0 +1,20 @@
+{% extends "app/layout.html" %}
+{% block content %}
+
+<h3> Мои книги</h3>
+{% if user.is_authenticated %}
+<div class="" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); grid-gap: 1rem;">
+    {% for bb in bi %}
+    <div style=" background: #EDE7F6; padding: 1.5rem; border-radius: 1rem;">
+        <img src="{{MEDIA_URL}}{{ bb.book.cover.url }}" height="300px" />
+        <h2>{{ bb.book.title }}, {{bb.book.author}}</h2>
+        <p style="font-size:larger">{{bb.book.description}}</p>
+    </div>
+
+    {% endfor %}
+</div>
+
+{% else %}
+
+{% endif %}
+{% endblock %}
